@@ -525,6 +525,36 @@ route();
  (function t(){x.clearRect(0,0,W,H);F.forEach(function(f){f.y+=f.v;f.d+=.008;f.x+=Math.sin(f.d)*.35;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}x.beginPath();x.fillStyle='rgba(255,255,255,'+f.a+')';x.shadowColor='rgba(255,255,255,.6)';x.shadowBlur=4;x.arc(f.x,f.y,f.r,0,6.283);x.fill()});requestAnimationFrame(t)})();
 })();
 </script>
+<style id="xm-mol">
+#xm-bar.mol{direction:ltr;justify-content:space-between;gap:10px;padding:7px clamp(10px,3vw,28px) 6px;background:linear-gradient(180deg,#05333a,#04262a);border-bottom:0;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+#xm-bar.mol::before{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,#d8b26a 18%,#f4dd9b 50%,#d8b26a 82%,transparent)}
+#xm-bar.mol::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;pointer-events:none;background:radial-gradient(circle at 50% 4px,#f9e7b0 0 1.6px,rgba(244,224,176,.35) 2.4px,transparent 4.5px) 0 0/26px 12px repeat-x;animation:xmglow 3.2s ease-in-out infinite;z-index:31}
+@keyframes xmglow{0%,100%{opacity:.45}50%{opacity:1}}
+#xm-bar.mol .sc{display:flex;align-items:flex-end;gap:2px;flex:none}
+#xm-bar.mol .sc svg{height:clamp(44px,11vw,58px);width:auto}
+#xm-bar.mol .tx{flex:1;direction:rtl;text-align:center;font-size:clamp(13px,3.6vw,16px);color:#f4e0b0;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+#xm-bar.mol .tx i{margin:0 8px}
+#xm-bar.mol .yr{flex:none;font-weight:900;font-size:clamp(17px,4.6vw,22px);letter-spacing:.1em;padding:3px 12px 3px 14px;border-radius:999px;border:1.5px solid #d8b26a;background:linear-gradient(180deg,rgba(244,221,155,.18),rgba(216,178,106,.06));color:#f4dd9b;line-height:1.1;text-shadow:0 0 10px rgba(244,221,155,.5);box-shadow:inset 0 0 8px rgba(216,178,106,.25)}
+#xm-bokeh{position:absolute;top:0;left:0;right:0;height:520px;overflow:hidden;pointer-events:none;z-index:3}
+#xm-bokeh u{position:absolute;bottom:-60px;border-radius:50%;background:radial-gradient(circle,rgba(249,231,176,.55),rgba(216,178,106,.12) 60%,transparent 72%);filter:blur(1.5px);animation:xmrise linear infinite;opacity:0}
+@keyframes xmrise{0%{opacity:0;transform:translateY(0)}15%{opacity:.8}85%{opacity:.5}100%{opacity:0;transform:translateY(-480px)}}
+@media(min-width:900px){#xm-bar.mol{padding-left:calc(50% - 440px);padding-right:calc(50% - 440px)}}
+#xm-stars{display:none}
+#xm-snow{opacity:.75;filter:blur(.5px)}
+@media(prefers-reduced-motion:reduce){#xm-bokeh u{animation:none;opacity:.35}#xm-bar.mol::after{animation:none}}
+</style>
+<script>
+(function(){
+ if(window.XMAS_OFF) return;
+ var b=document.getElementById('xm-bar');if(!b) return;
+ var sv=b.querySelectorAll('svg'),tree=sv[0].outerHTML,santa=sv[1].outerHTML;
+ b.className='mol';
+ b.innerHTML='<div class="sc">'+tree+santa+'</div><div class="tx"><i>✦</i>كل سنة وانتم طيبين<i>✦</i></div><div class="yr">2027</div>';
+ var h=document.createElement('div');h.id='xm-bokeh';
+ for(var i=0;i<9;i++){var u=document.createElement('u'),s=14+Math.round(Math.random()*26);u.style.cssText='left:'+(6+i*10.5)+'%;width:'+s+'px;height:'+s+'px;animation-duration:'+(14+Math.random()*10)+'s;animation-delay:-'+(Math.random()*20)+'s';h.appendChild(u)}
+ document.body.appendChild(h);
+})();
+</script>
 <!--XMAS-END-->
 
 
