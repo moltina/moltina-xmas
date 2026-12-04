@@ -1,5 +1,5 @@
 // Cache version changes with every publish (BUILD is the hash of index.html).
-const BUILD='50a2495165';
+const BUILD='41ff84d803';
 const CACHE='menu-'+BUILD;
 const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{
